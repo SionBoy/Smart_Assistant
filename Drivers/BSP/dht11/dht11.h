@@ -1,0 +1,37 @@
+                                                     #ifndef __DHT11_H
+#define	__DHT11_H
+
+
+#include "stm32f4xx_hal.h"
+
+
+typedef struct
+{
+	uint8_t  humi_int;		//湿度的整数部分
+	uint8_t  temp_int;	 	//温度的整数部分		                 
+} DHT11_Data_TypeDef;
+
+/******************************************************************************************/
+/* DHT11 引脚 定义 */
+
+#define DHT11_DQ_GPIO_PORT                  GPIOB
+#define DHT11_DQ_GPIO_PIN                   GPIO_PIN_3
+#define DHT11_DQ_GPIO_CLK_ENABLE()          do{ __HAL_RCC_GPIOB_CLK_ENABLE(); }while(0)     /* PB口时钟使能 */
+
+/******************************************************************************************/
+/* IO操作函数 */
+
+#define DHT11_DQ_OUT(x)     do{ x ? \
+                                HAL_GPIO_WritePin(DHT11_DQ_GPIO_PORT, DHT11_DQ_GPIO_PIN, GPIO_PIN_SET) : \
+                                HAL_GPIO_WritePin(DHT11_DQ_GPIO_PORT, DHT11_DQ_GPIO_PIN, GPIO_PIN_RESET); \
+                            }while(0)                                                       /* 数据端口输出 */
+#define DHT11_DQ_IN         HAL_GPIO_ReadPin(DHT11_DQ_GPIO_PORT, DHT11_DQ_GPIO_PIN)         /* 数据端口输入 */
+
+/******************************************************************************************/
+                            
+uint8_t dht11_init(void);                                /* 初始化DHT11 */
+uint8_t dht11_check(void);                               /* 检测是否存在DHT11 */
+uint8_t dht11_read_data(DHT11_Data_TypeDef *DHT11_Data);   /* 读取温湿度 */
+
+#endif
+
